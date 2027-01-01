@@ -92,5 +92,8 @@ npm run test:setup
 npm test
 ```
 
+Each run reinstalls WordPress in the wp-env **tests** site (port 8889), so posts and
+settings saved there are lost. The development site (port 8888) has its own database.
+
 Without wp-env, point `WP_TESTS_DIR` at a WordPress core test library
 (default `/tmp/wordpress-tests-lib`) and run `vendor/bin/phpunit`.
