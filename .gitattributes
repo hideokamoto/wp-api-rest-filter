@@ -7,6 +7,9 @@ composer.json export-ignore
 composer.lock export-ignore
 phpcs.xml export-ignore
 phpunit.xml export-ignore
+package.json export-ignore
+package-lock.json export-ignore
+.wp-env.json export-ignore
 vendor/ export-ignore
 # ドキュメントサイト（GitHub Pages）のソース。プラグインの動作には使わない
 docs/ export-ignore
