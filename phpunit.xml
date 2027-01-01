@@ -1,8 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<phpunit bootstrap="tests/bootstrap.php" colors="true">
+<!--
+	integration: real WordPress. The default, so `vendor/bin/phpunit` runs it (wp-env, Chunk sidecar).
+	unit: WordPress stubs. `composer test` runs it with tests/bootstrap-unit.php.
+	The two suites cannot share a process, because the stubs redefine WordPress functions.
+-->
+<phpunit
+	bootstrap="tests/bootstrap.php"
+	backupGlobals="false"
+	colors="true"
+	convertErrorsToExceptions="true"
+	convertNoticesToExceptions="true"
+	convertWarningsToExceptions="true"
+	defaultTestSuite="integration"
+	>
 	<testsuites>
-		<testsuite name="rest-filter">
-			<directory>tests</directory>
+		<testsuite name="unit">
+			<directory>tests/unit</directory>
+		</testsuite>
+		<testsuite name="integration">
+			<directory>tests/integration</directory>
 		</testsuite>
 	</testsuites>
 </phpunit>

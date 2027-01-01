@@ -80,5 +80,20 @@ option exists to scope this down per site; keep it tight.
 
 ```
 composer install
-composer test    # PHPUnit, WP functions stubbed — no WP install required
+composer test    # unit tests, WP functions stubbed — no WP install required
 ```
+
+Tests that run the plugin inside a real WordPress (`tests/integration`) use
+[wp-env](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-env/):
+
+```
+npm ci
+npm run test:setup
+npm test
+```
+
+Each run reinstalls WordPress in the wp-env **tests** site (port 8889), so posts and
+settings saved there are lost. The development site (port 8888) has its own database.
+
+Without wp-env, point `WP_TESTS_DIR` at a WordPress core test library
+(default `/tmp/wordpress-tests-lib`) and run `vendor/bin/phpunit`.

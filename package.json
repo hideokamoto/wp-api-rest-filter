@@ -1,0 +1,14 @@
+{
+  "name": "wp-api-rest-filter",
+  "private": true,
+  "description": "Development setup that starts a WordPress test environment with wp-env and runs PHPUnit (not part of the plugin zip)",
+  "scripts": {
+    "wp-env": "wp-env",
+    "test:setup": "wp-env start && wp-env run tests-cli --env-cwd=wp-content/plugins/wp-api-rest-filter composer install --no-interaction",
+    "test": "wp-env run tests-cli --env-cwd=wp-content/plugins/wp-api-rest-filter vendor/bin/phpunit"
+  },
+  "license": "GPL-2.0-or-later",
+  "devDependencies": {
+    "@wordpress/env": "^12.1.0"
+  }
+}
