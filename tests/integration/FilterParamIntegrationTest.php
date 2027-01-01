@@ -12,6 +12,12 @@ class FilterParamIntegrationTest extends WP_UnitTestCase {
 
 	public function tear_down() {
 		$GLOBALS['wp_rest_server'] = null;
+		// The core test case resets post types only for core's own tests.
+		foreach ( array( 'rf_event', 'rf_hidden' ) as $post_type ) {
+			if ( post_type_exists( $post_type ) ) {
+				unregister_post_type( $post_type );
+			}
+		}
 		parent::tear_down();
 	}
 
